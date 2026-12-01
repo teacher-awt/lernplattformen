@@ -1,0 +1,124 @@
+/* Lernplattformen FB Wirtschaft/Digitale Medien – KGS Gronau
+   Gemeinsames Layout für alle Plattformen. Fachfarbe über --fach setzen. */
+
+@font-face{font-family:"Arvo";font-weight:700;font-style:normal;font-display:swap;src:url("fonts/arvo-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Roboto";font-weight:400;font-style:normal;font-display:swap;src:url("fonts/roboto-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Roboto";font-weight:500;font-style:normal;font-display:swap;src:url("fonts/roboto-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Roboto";font-weight:700;font-style:normal;font-display:swap;src:url("fonts/roboto-latin-700-normal.woff2") format("woff2")}
+
+:root{
+  --tinte:#141827; --grau:#5f5f5f; --papier:#fff; --flaeche:#f4f4f2; --linie:#cfcfcb;
+  --gelb:#fac70c; --merk:#fef4d6;
+  --fach:#141827; --fach-hell:#eceef3;
+  --ok:#2f6e3a; --ok-hell:#e6f1e7; --fehler:#a3304f; --fehler-hell:#f8e6eb;
+  --titel:"Arvo",Rockwell,Georgia,serif; --text:"Roboto",Arial,Helvetica,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--flaeche);color:var(--tinte);font-family:var(--text);font-size:17px;line-height:1.5}
+a{color:var(--fach)}
+h1,h2,h3{font-family:var(--titel);font-weight:700;line-height:1.2;margin:0 0 .5em}
+h1{font-size:1.75rem} h2{font-size:1.35rem} h3{font-size:1.1rem}
+p{margin:0 0 .8em}
+.band{height:10px;background:var(--fach)}
+
+/* Kopf */
+.kopf{background:var(--papier);border-bottom:1px solid var(--linie)}
+.kopf-in{max-width:960px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:16px}
+.kopf img{height:64px;width:auto;display:block}
+.kopf .tt{flex:1;min-width:0}
+.kopf .tt small{display:block;color:var(--grau);font-size:.85rem}
+.kopf .tt strong{display:block;font-family:var(--titel);font-size:1.3rem;line-height:1.2}
+.kopf a.home{font-size:.9rem;text-decoration:none;white-space:nowrap}
+
+/* Navigation */
+.nav{background:var(--papier);border-bottom:1px solid var(--linie);position:sticky;top:0;z-index:5}
+.nav-in{max-width:960px;margin:0 auto;padding:0 8px;display:flex;gap:2px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.nav a{display:block;padding:12px 12px;text-decoration:none;color:var(--tinte);font-weight:500;font-size:.95rem;white-space:nowrap;border-bottom:3px solid transparent}
+.nav a.aktiv{border-bottom-color:var(--fach);color:var(--fach)}
+
+main{max-width:960px;margin:0 auto;padding:20px 16px 48px}
+.karte{background:var(--papier);border:1px solid var(--linie);border-radius:8px;padding:20px;margin-bottom:20px}
+.karte > :last-child{margin-bottom:0}
+.hinweis{color:var(--grau);font-size:.9rem}
+
+/* Merkkasten / Material */
+.merk{background:var(--merk);border:2px solid var(--gelb);border-radius:8px;padding:16px;margin:0 0 1em}
+.merk .t{font-family:var(--titel);font-weight:700;margin-bottom:.4em}
+mark{background:var(--gelb);color:var(--tinte);padding:0 2px}
+.material{background:var(--flaeche);border-radius:8px;padding:16px;margin:0 0 1em}
+.quelle{font-size:.8rem;color:var(--grau);margin-top:.5em}
+
+/* Tabellen */
+.tabelle{overflow-x:auto;margin:0 0 1em}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--linie);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--flaeche)}
+
+/* Kacheln */
+.kacheln{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.kachel{display:block;background:var(--papier);border:1px solid var(--linie);border-top:6px solid var(--fach);border-radius:8px;padding:16px;text-decoration:none;color:var(--tinte)}
+.kachel h3{margin-bottom:.3em}
+.kachel p{color:var(--grau);font-size:.92rem}
+.balken{height:10px;background:var(--flaeche);border-radius:5px;overflow:hidden;margin-top:8px}
+.balken span{display:block;height:100%;background:var(--fach);width:0;transition:width .4s}
+.prozent{font-size:.85rem;color:var(--grau);margin-top:4px}
+
+/* Buttons */
+.btn{display:inline-block;font:inherit;font-weight:500;font-size:1rem;padding:10px 18px;border-radius:6px;border:2px solid var(--fach);background:var(--fach);color:#fff;cursor:pointer;text-decoration:none;min-height:44px}
+.btn.zweit{background:var(--papier);color:var(--fach)}
+.btn:disabled{opacity:.5;cursor:default}
+.leiste{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+
+/* Übungen */
+.uebung-kopf{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.status{font-size:.85rem;padding:2px 10px;border-radius:12px;background:var(--flaeche);color:var(--grau);white-space:nowrap}
+.status.fertig{background:var(--ok-hell);color:var(--ok)}
+.frage{margin:16px 0;padding-top:16px;border-top:1px solid var(--linie)}
+.frage:first-of-type{border-top:0;padding-top:0}
+.frage .f{font-weight:700;margin-bottom:8px}
+.optionen{display:grid;gap:8px}
+.opt{display:block;width:100%;text-align:left;font:inherit;padding:10px 14px;border:2px solid var(--linie);border-radius:6px;background:var(--papier);color:var(--tinte);cursor:pointer;min-height:44px}
+.opt.gewaehlt{border-color:var(--fach);background:var(--fach-hell)}
+.opt.richtig{border-color:var(--ok);background:var(--ok-hell)}
+.opt.falsch{border-color:var(--fehler);background:var(--fehler-hell)}
+.erkl{margin-top:8px;font-size:.92rem;padding:8px 12px;border-left:4px solid var(--linie);background:var(--flaeche)}
+.erkl.ok{border-color:var(--ok)} .erkl.nok{border-color:var(--fehler)}
+
+.zeile{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--linie)}
+.zeile:first-child{border-top:0}
+.zeile .txt{flex:1 1 260px}
+.zeile .wahl{display:flex;flex-wrap:wrap;gap:6px}
+.zeile .wahl button{font:inherit;font-size:.9rem;padding:8px 12px;border:2px solid var(--linie);border-radius:6px;background:var(--papier);color:var(--tinte);cursor:pointer;min-height:40px}
+.zeile .wahl button.gewaehlt{border-color:var(--fach);background:var(--fach);color:#fff}
+.zeile.richtig .txt::before{content:"✓ ";color:var(--ok);font-weight:700}
+.zeile.falsch .txt::before{content:"✗ ";color:var(--fehler);font-weight:700}
+.zeile .loesung{flex-basis:100%;font-size:.88rem;color:var(--fehler)}
+
+.lueckentext{line-height:2.4}
+.lueckentext select{font:inherit;font-size:.95rem;padding:4px 6px;border:2px solid var(--linie);border-radius:6px;background:var(--papier);color:var(--tinte);max-width:100%}
+.lueckentext select.richtig{border-color:var(--ok);background:var(--ok-hell)}
+.lueckentext select.falsch{border-color:var(--fehler);background:var(--fehler-hell)}
+.lueckentext .zl{display:block}
+
+.ergebnis{margin-top:16px;padding:12px 16px;border-radius:6px;font-weight:500}
+.ergebnis.gut{background:var(--ok-hell);color:var(--ok)}
+.ergebnis.mittel{background:var(--merk);color:var(--tinte)}
+
+textarea{width:100%;font:inherit;font-size:.95rem;padding:10px;border:2px solid var(--linie);border-radius:6px;min-height:120px}
+textarea.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;min-height:90px;word-break:break-all}
+input[type=search]{width:100%;font:inherit;padding:10px;border:2px solid var(--linie);border-radius:6px}
+dl.glossar dt{font-weight:700;margin-top:12px}
+dl.glossar dd{margin:2px 0 0}
+
+/* Fuß */
+.fuss{max-width:960px;margin:0 auto;padding:16px;font-size:.85rem;color:var(--grau);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+.fuss a{color:var(--grau)}
+
+@media (max-width:600px){
+  .kopf img{height:44px}
+  .kopf .tt strong{font-size:1.05rem}
+  h1{font-size:1.4rem}
+  .karte{padding:16px}
+}
+@media print{.nav,.leiste,.fuss{display:none}}
