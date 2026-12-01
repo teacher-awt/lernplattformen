@@ -21,15 +21,25 @@
   function speichern() { try { localStorage.setItem(KEY, JSON.stringify(stand)); } catch (e) {} }
 
   function codeErzeugen() {
-    var json = JSON.stringify({ id: LP.id, r: stand.r, n: stand.n });
-    return LP.kuerzel + "-" + btoa(unescape(encodeURIComponent(json)));
+    var json = JSON.stringify({ id: LP.id, t: Date.now(), r: stand.r, n: stand.n });
+    return LP.kuerzel + "-" + btoa(unescape(encodeURIComponent(json))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   }
-  function codeEinlesen(code) {
-    code = (code || "").trim();
+  function codeLesen(code) {
+    code = decodeURIComponent((code || "").trim());
     var i = code.indexOf("-");
     if (i < 0) throw new Error("Das ist kein gültiger Code.");
-    var obj = JSON.parse(decodeURIComponent(escape(atob(code.slice(i + 1)))));
+    var b64 = code.slice(i + 1).replace(/-/g, "+").replace(/_/g, "/");
+    while (b64.length % 4) b64 += "=";
+    var obj = JSON.parse(decodeURIComponent(escape(atob(b64))));
     if (obj.id !== LP.id) throw new Error("Dieser Code gehört zu einer anderen Lernplattform.");
+    obj.r = obj.r || {}; obj.n = obj.n || {};
+    return obj;
+  }
+  function linkErzeugen() {
+    return location.href.split("#")[0] + "#fortschritt=" + codeErzeugen();
+  }
+  function codeEinlesen(code) { uebernehmen(codeLesen(code)); }
+  function uebernehmen(obj) {
     Object.keys(obj.r || {}).forEach(function (k) {
       var neu = obj.r[k], alt = stand.r[k];
       if (!alt || neu.s / neu.m > alt.s / alt.m) stand.r[k] = neu;
@@ -53,18 +63,24 @@
     return a;
   }
   function alleUebungen(b) { return b.uebungen || []; }
-  function fortschritt(b) {
+  function fortschritt(b, res) {
+    res = res || stand.r;
     var s = 0, m = 0;
     alleUebungen(b).forEach(function (u) {
-      var r = stand.r[u.id]; m += 1; if (r) s += r.s / r.m;
+      var r = res[u.id]; m += 1; if (r) s += r.s / r.m;
     });
     return m ? Math.round(100 * s / m) : 0;
   }
-  function gesamt() {
+  function gesamt(res) {
     var s = 0, n = 0;
-    LP.bausteine.forEach(function (b) { if ((b.uebungen || []).length) { s += fortschritt(b); n++; } });
+    LP.bausteine.forEach(function (b) { if ((b.uebungen || []).length) { s += fortschritt(b, res); n++; } });
     return n ? Math.round(s / n) : 0;
   }
+  function offeneUebungen(b, res) {
+    res = res || stand.r;
+    return alleUebungen(b).filter(function (u) { return !res[u.id]; });
+  }
+  function infoblattFrei(b, res) { return !!b.infoblatt && offeneUebungen(b, res).length === 0; }
 
   /* ---------- Rahmen ---------- */
   function rahmen() {
@@ -74,7 +90,7 @@
     var nav = document.getElementById("nav");
     var links = [["#start", "Übersicht"]];
     LP.bausteine.forEach(function (b) { links.push(["#" + b.id, b.kurz || b.titel]); });
-    links.push(["#glossar", "Glossar"], ["#sichern", "Lernstand sichern"]);
+    links.push(["#glossar", "Glossar"], ["#sichern", "Lernstand & Link"]);
     nav.innerHTML = "";
     var inner = el("div", { class: "nav-in" });
     links.forEach(function (l) { inner.appendChild(el("a", { href: l[0], "data-r": l[0].slice(1) }, l[1])); });
@@ -96,7 +112,8 @@
       var p = fortschritt(b);
       k.appendChild(el("a", { class: "kachel", href: "#" + b.id },
         "<h3>" + b.titel + "</h3><p>" + (b.untertitel || "") + "</p>" +
-        '<div class="balken"><span style="width:' + p + '%"></span></div><div class="prozent">' + p + " % geschafft</div>"));
+        '<div class="balken"><span style="width:' + p + '%"></span></div><div class="prozent">' + p + " % geschafft" +
+        (infoblattFrei(b) ? ' · <strong style="color:var(--ok)">Infoblatt freigeschaltet</strong>' : "") + "</div>"));
     });
     app.appendChild(k);
   }
@@ -108,10 +125,18 @@
     (b.lernen || []).forEach(function (l) {
       app.appendChild(el("section", { class: "karte" }, (l.titel ? "<h2>" + l.titel + "</h2>" : "") + l.html));
     });
+    var ik = null;
+    function ikAktualisieren() {
+      if (!b.infoblatt) return;
+      var neu = infoKarte(b);
+      if (ik) ik.parentNode.replaceChild(neu, ik); else app.appendChild(neu);
+      ik = neu;
+    }
     if ((b.uebungen || []).length) {
       app.appendChild(el("h2", { style: "margin:28px 0 12px" }, "Übungen"));
-      b.uebungen.forEach(function (u) { app.appendChild(uebung(u)); });
+      b.uebungen.forEach(function (u) { app.appendChild(uebung(u, ikAktualisieren)); });
     }
+    ikAktualisieren();
     (b.danach || []).forEach(function (l) {
       var s = el("section", { class: "karte" }, (l.titel ? "<h2>" + l.titel + "</h2>" : "") + l.html);
       if (l.notiz) notizfeld(s, l.notiz);
@@ -122,6 +147,22 @@
     leiste.appendChild(el("a", { class: "btn zweit", href: "#start" }, "← Übersicht"));
     if (weiter) leiste.appendChild(el("a", { class: "btn", href: "#" + weiter.id }, "Weiter: " + (weiter.kurz || weiter.titel) + " →"));
     app.appendChild(leiste);
+  }
+
+  function infoKarte(b) {
+    var offen = offeneUebungen(b);
+    var k = el("section", { class: "karte infoblatt" + (offen.length ? " gesperrt" : " frei") });
+    if (!offen.length) {
+      k.innerHTML = '<h2>📄 Dein Infoblatt</h2><p>Stark – du hast alle Übungen dieses Bausteins erledigt! Hier ist dein Infoblatt mit den wichtigsten Inhalten kurz und übersichtlich zusammengefasst.</p>' +
+        '<div class="leiste"><a class="btn" href="' + b.infoblatt + '" download>Infoblatt herunterladen (PDF)</a><a class="btn zweit" href="' + b.infoblatt + '" target="_blank" rel="noopener">Ansehen</a></div>';
+    } else {
+      k.innerHTML = '<h2>🔒 Infoblatt</h2><p>Erledige alle Übungen dieses Bausteins, dann kannst du hier ein Infoblatt mit allen wichtigen Inhalten herunterladen.</p>' +
+        '<p class="hinweis">Noch offen: ' + offen.map(function (u) { return '<a href="#" data-u="' + u.id + '">' + u.titel + "</a>"; }).join(", ") + "</p>";
+      [].forEach.call(k.querySelectorAll("a[data-u]"), function (a) {
+        a.onclick = function (e) { e.preventDefault(); var z = document.getElementById("u-" + a.getAttribute("data-u")); if (z) z.scrollIntoView({ behavior: "smooth" }); };
+      });
+    }
+    return k;
   }
 
   function notizfeld(s, id) {
@@ -146,28 +187,47 @@
     zeig("");
   }
 
+  function kopieren(text, feld, meldung) {
+    var ok = function () { meldung.textContent = "Kopiert ✓"; };
+    if (feld) feld.select();
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, function () { document.execCommand("copy"); ok(); });
+    else { document.execCommand("copy"); ok(); }
+  }
+
   function seiteSichern() {
     app.innerHTML =
-      '<div class="karte"><h1>Lernstand sichern</h1>' +
-      "<p>Dein Lernstand wird <strong>nur auf diesem Gerät</strong> im Browser gespeichert. Es gibt kein Konto und es werden keine Daten an einen Server geschickt.</p>" +
-      "<p>Willst du auf einem anderen Gerät weitermachen oder deinen Stand sichern? Kopiere deinen <strong>Fortsetzungscode</strong> und bewahre ihn auf, z. B. in deinen Notizen.</p>" +
+      '<div class="karte"><h1>Lernstand &amp; Fortschritt-Link</h1>' +
+      "<p>Dein Lernstand wird <strong>nur auf diesem Gerät</strong> im Browser gespeichert. Es gibt kein Konto und es werden keine Daten an einen Server geschickt.</p></div>" +
+      '<div class="karte"><h2>🔗 Fortschritt-Link</h2>' +
+      "<p>Der Link enthält deinen aktuellen Lernstand. Damit kannst du</p><ul><li>deiner Lehrkraft zeigen, was du schon geschafft hast (z. B. per IServ-Nachricht oder als Abgabe einer Aufgabe),</li><li>auf einem anderen Gerät weitermachen.</li></ul>" +
+      '<p class="hinweis">Achtung: Der Link zeigt den Stand von jetzt. Wenn du weiterarbeitest, erzeuge später einen neuen Link.</p>' +
+      '<div class="leiste" style="margin-top:4px"><button class="btn" id="lerz">Link erzeugen</button></div>' +
+      '<div id="lbox" style="display:none;margin-top:12px"><textarea class="code" id="link" readonly aria-label="Dein Fortschritt-Link"></textarea>' +
+      '<div class="leiste"><button class="btn" id="lkop">Link kopieren</button><button class="btn zweit" id="lteil" style="display:none">Teilen …</button><span id="lok" class="hinweis"></span></div></div></div>' +
+      '<div class="karte"><h2>Fortsetzungscode</h2><p>Der gleiche Lernstand als Code zum Abschreiben oder Einfügen:</p>' +
       '<textarea class="code" id="code" readonly aria-label="Dein Fortsetzungscode"></textarea>' +
-      '<div class="leiste"><button class="btn" id="kop">Code kopieren</button><span id="kopok" class="hinweis"></span></div></div>' +
-      '<div class="karte"><h2>Code eingeben</h2><p>Füge hier einen Fortsetzungscode ein. Bereits erledigte Übungen bleiben erhalten, es zählt jeweils das bessere Ergebnis.</p>' +
+      '<div class="leiste"><button class="btn zweit" id="kop">Code kopieren</button><span id="kopok" class="hinweis"></span></div>' +
+      '<h3 style="margin-top:20px">Code eingeben</h3><p>Füge hier einen Fortsetzungscode oder Fortschritt-Link ein. Bereits erledigte Übungen bleiben erhalten, es zählt jeweils das bessere Ergebnis.</p>' +
       '<textarea class="code" id="ein" aria-label="Fortsetzungscode einfügen" placeholder="' + LP.kuerzel + '-…"></textarea>' +
       '<div class="leiste"><button class="btn" id="laden">Lernstand übernehmen</button><span id="ladok" class="hinweis"></span></div></div>' +
       '<div class="karte"><h2>Neu anfangen</h2><p>Löscht deinen Lernstand auf diesem Gerät.</p><div class="leiste"><button class="btn zweit" id="reset">Lernstand löschen</button></div></div>';
-    var code = document.getElementById("code");
+    var code = document.getElementById("code"), link = document.getElementById("link");
     code.value = codeErzeugen();
-    document.getElementById("kop").onclick = function () {
-      code.select();
-      var ok = function () { document.getElementById("kopok").textContent = "Kopiert ✓"; };
-      if (navigator.clipboard) navigator.clipboard.writeText(code.value).then(ok, function () { document.execCommand("copy"); ok(); });
-      else { document.execCommand("copy"); ok(); }
+    document.getElementById("lerz").onclick = function () {
+      link.value = linkErzeugen();
+      document.getElementById("lbox").style.display = "";
+      document.getElementById("lok").textContent = "";
+      if (navigator.share) document.getElementById("lteil").style.display = "";
     };
+    document.getElementById("lkop").onclick = function () { kopieren(link.value, link, document.getElementById("lok")); };
+    document.getElementById("lteil").onclick = function () {
+      navigator.share({ title: LP.titel + " – mein Fortschritt", text: "Mein Fortschritt in der Lernplattform „" + LP.titel + "“ (" + gesamt() + " %)", url: link.value }).catch(function () {});
+    };
+    document.getElementById("kop").onclick = function () { kopieren(code.value, code, document.getElementById("kopok")); };
     document.getElementById("laden").onclick = function () {
-      var m = document.getElementById("ladok");
-      try { codeEinlesen(document.getElementById("ein").value); m.textContent = "Übernommen ✓"; code.value = codeErzeugen(); }
+      var m = document.getElementById("ladok"), v = document.getElementById("ein").value;
+      var j = v.indexOf("#fortschritt="); if (j >= 0) v = v.slice(j + 13);
+      try { codeEinlesen(v); m.textContent = "Übernommen ✓"; code.value = codeErzeugen(); }
       catch (e) { m.textContent = e.message && e.message.indexOf("Plattform") > 0 ? e.message : "Der Code ist ungültig. Bitte vollständig kopieren."; }
     };
     document.getElementById("reset").onclick = function () {
@@ -175,8 +235,44 @@
     };
   }
 
+  // Ansicht, wenn jemand einen Fortschritt-Link öffnet
+  function seiteFortschritt(code) {
+    var obj;
+    try { obj = codeLesen(code); }
+    catch (e) { app.innerHTML = '<div class="karte"><h1>Fortschritt-Link</h1><p>Dieser Link ist ungültig oder unvollständig. Bitte den Link vollständig kopieren.</p><div class="leiste"><a class="btn" href="#start">Zur Übersicht</a></div></div>'; return; }
+    var datum = obj.t ? new Date(obj.t).toLocaleString("de-DE", { dateStyle: "medium", timeStyle: "short" }) : "unbekannt";
+    var h = '<div class="karte"><h1>Fortschritt aus einem Link</h1><p class="hinweis">Stand vom ' + datum + " · nur Ansicht, nichts wird gespeichert</p>" +
+      '<p class="prozent" style="margin-top:12px">Gesamtfortschritt: <strong>' + gesamt(obj.r) + ' %</strong></p><div class="balken"><span style="width:' + gesamt(obj.r) + '%"></span></div></div>';
+    LP.bausteine.forEach(function (b) {
+      if (!(b.uebungen || []).length) return;
+      h += '<div class="karte"><div class="uebung-kopf"><h2>' + b.titel + '</h2><span class="status' + (fortschritt(b, obj.r) === 100 ? " fertig" : "") + '">' + fortschritt(b, obj.r) + " %</span></div>";
+      if (b.infoblatt) h += '<p class="hinweis">Infoblatt: ' + (infoblattFrei(b, obj.r) ? "✓ freigeschaltet" : "noch gesperrt") + "</p>";
+      h += '<div class="tabelle"><table><thead><tr><th>Übung</th><th style="width:130px">Bestes Ergebnis</th></tr></thead><tbody>';
+      b.uebungen.forEach(function (u) {
+        var r = obj.r[u.id];
+        h += "<tr><td>" + u.titel + "</td><td>" + (r ? r.s + " / " + r.m + " (" + Math.round(100 * r.s / r.m) + " %)" : '<span class="hinweis">noch offen</span>') + "</td></tr>";
+      });
+      h += "</tbody></table></div>";
+      (b.danach || []).forEach(function (l) {
+        if (l.notiz && obj.n[l.notiz]) {
+          var t = el("div"); t.textContent = obj.n[l.notiz];
+          h += '<h3>' + (l.titel || "Eigener Text") + '</h3><div class="material" style="white-space:pre-wrap">' + t.innerHTML + "</div>";
+        }
+      });
+      h += "</div>";
+    });
+    h += '<div class="karte"><h2>Auf diesem Gerät weitermachen?</h2><p>Übernimmt diesen Lernstand auf dieses Gerät. Bereits erledigte Übungen bleiben erhalten, es zählt jeweils das bessere Ergebnis.</p>' +
+      '<div class="leiste"><button class="btn" id="ueb">Lernstand übernehmen</button><a class="btn zweit" href="#start">Nur ansehen – zur Übersicht</a><span id="uebok" class="hinweis"></span></div></div>';
+    app.innerHTML = h;
+    document.getElementById("ueb").onclick = function () {
+      uebernehmen(obj);
+      document.getElementById("uebok").textContent = "Übernommen ✓";
+      setTimeout(function () { location.hash = "#start"; }, 700);
+    };
+  }
+
   /* ---------- Übungen ---------- */
-  function uebung(u) {
+  function uebung(u, nachPruefen) {
     var box = el("section", { class: "karte", id: "u-" + u.id });
     function statusText() {
       var r = stand.r[u.id];
@@ -210,6 +306,7 @@
       erg.textContent = r.s + " von " + r.m + " richtig. " + (r.s === r.m ? "Super, alles richtig!" : r.s / r.m >= 0.8 ? "Sehr gut!" : "Schau dir die Erklärungen an und versuch es nochmal.");
       box.querySelector(".uebung-kopf").lastChild.outerHTML = statusText();
       pruefen.style.display = "none"; neu.style.display = "";
+      if (nachPruefen) nachPruefen();
     };
     neu.onclick = aufbauen;
     aufbauen();
@@ -318,6 +415,7 @@
     if (b) seiteBaustein(b);
     else if (r === "glossar") seiteGlossar();
     else if (r === "sichern") seiteSichern();
+    else if (r.indexOf("fortschritt=") === 0) { seiteFortschritt(r.slice(12)); r = "sichern"; }
     else { r = "start"; seiteStart(); }
     navAktiv(r);
     window.scrollTo(0, 0);

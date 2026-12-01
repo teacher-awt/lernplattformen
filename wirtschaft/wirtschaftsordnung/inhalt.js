@@ -14,7 +14,7 @@ window.LP = {
   bausteine: [
     /* ================= BAUSTEIN 1 ================= */
     {
-      id: "b1", kurz: "1 Wirtschaftsordnungen",
+      id: "b1", infoblatt: "infoblatt/Infoblatt_B1_Wirtschaftsordnung.pdf", kurz: "1 Wirtschaftsordnungen",
       titel: "Baustein 1: Idealtypische Wirtschaftsordnungen",
       untertitel: "Grundfragen · Adam Smith und Karl Marx · Marktwirtschaft und Planwirtschaft",
       lernen: [
@@ -68,7 +68,7 @@ window.LP = {
 
     /* ================= BAUSTEIN 2 ================= */
     {
-      id: "b2", kurz: "2 Soziale Marktwirtschaft",
+      id: "b2", infoblatt: "infoblatt/Infoblatt_B2_Wirtschaftsordnung.pdf", kurz: "2 Soziale Marktwirtschaft",
       titel: "Baustein 2: Die Soziale Marktwirtschaft",
       untertitel: "Entstehung 1948 · Grundgesetz · marktkonforme Eingriffe · Aufgaben des Staates",
       lernen: [
@@ -131,7 +131,7 @@ window.LP = {
 
     /* ================= BAUSTEIN 3 ================= */
     {
-      id: "b3", kurz: "3 Magisches Sechseck",
+      id: "b3", infoblatt: "infoblatt/Infoblatt_B3_Wirtschaftsordnung.pdf", kurz: "3 Magisches Sechseck",
       titel: "Baustein 3: Das magische Viereck und Sechseck",
       untertitel: "Stabilitätsgesetz 1967 · Ziele und Messgrößen · Zielbeziehungen · Datenauswertung",
       lernen: [
@@ -192,7 +192,7 @@ window.LP = {
 
     /* ================= BAUSTEIN 4 ================= */
     {
-      id: "b4", kurz: "4 Probleme",
+      id: "b4", infoblatt: "infoblatt/Infoblatt_B4_Wirtschaftsordnung.pdf", kurz: "4 Probleme",
       titel: "Baustein 4: Probleme der Sozialen Marktwirtschaft",
       untertitel: "Arbeitslosigkeit · Inflation · demografischer Wandel · Klima und Energie",
       lernen: [
