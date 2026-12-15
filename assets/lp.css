@@ -125,3 +125,23 @@ dl.glossar dd{margin:2px 0 0}
   .karte{padding:16px}
 }
 @media print{.nav,.leiste,.fuss{display:none}}
+
+/* Diagramm-Übung */
+.dg-modi{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.dg-modi button{font:inherit;font-size:.9rem;padding:8px 12px;border:2px solid var(--linie);border-radius:6px;background:var(--papier);color:var(--tinte);cursor:pointer;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.dg-modi button.gewaehlt{border-color:var(--fach);background:var(--fach-hell);font-weight:700}
+.dg-farbe{display:inline-block;width:14px;height:14px;border-radius:50%}
+.dg-rahmen{max-width:680px;margin:8px 0;border:1px solid var(--linie);border-radius:8px;background:#fff;touch-action:manipulation}
+.dg-svg{display:block;width:100%;height:auto;cursor:crosshair;-webkit-user-select:none;user-select:none}
+.dg-gitter{stroke:#d9dde3;stroke-width:1}
+.dg-achse{stroke:#333;stroke-width:2}
+.dg-zahl{font-size:12px;fill:#555}
+.dg-titel{font-size:13px;font-weight:700;fill:#333}
+.dg-linie{fill:none;stroke-width:3.5}
+.dg-punkt{stroke:#fff;stroke-width:2}
+.dg-name{font-size:13px;font-weight:700}
+.dg-hilfe{stroke:#b3261e;stroke-width:1.5;stroke-dasharray:5 4}
+.dg-schnitt{fill:none;stroke:#b3261e;stroke-width:3}
+.dg-loesung{fill:none;stroke-width:2.5;stroke-dasharray:8 6;opacity:.6}
+.dg-schnitt-loesung{fill:none;stroke:#b3261e;stroke-width:2;stroke-dasharray:4 3}
+.dg-info ul{margin:6px 0;padding-left:1.2em}

@@ -134,7 +134,18 @@ window.LP = {
             ["Ein Star kündigt nur ein einziges Konzert in Deutschland an.", 0, "hohe Nachfrage, kleines Angebot"], ["Nach Weihnachten will kaum jemand Lebkuchen.", 1, "die Nachfrage sinkt"]
           ] },
         { id: "b3-lt", typ: "luecke", titel: "3.3 Lückentext: Der Butterpreis",
-          text: "Im Oktober 2024 kostete Butter einen [[Rekordpreis|Tiefstpreis|Festpreis]] von 2,39 €.\nWeil weltweit mehr Milch erzeugt wurde, [[stieg|sank|blieb]] das Angebot an Butter.\nDie Angebotskurve verschob sich nach [[rechts|links|oben]].\nDadurch [[sank|stieg|blieb gleich]] der Gleichgewichtspreis.\nFür viele Milchbauern sind die niedrigen Preise ein [[Problem|Vorteil|Gewinn]]." }
+          text: "Im Oktober 2024 kostete Butter einen [[Rekordpreis|Tiefstpreis|Festpreis]] von 2,39 €.\nWeil weltweit mehr Milch erzeugt wurde, [[stieg|sank|blieb]] das Angebot an Butter.\nDie Angebotskurve verschob sich nach [[rechts|links|oben]].\nDadurch [[sank|stieg|blieb gleich]] der Gleichgewichtspreis.\nFür viele Milchbauern sind die niedrigen Preise ein [[Problem|Vorteil|Gewinn]]." },
+        { id: "b3-dg", typ: "diagramm", titel: "3.4 Zeichne den Waffelmarkt",
+          anleitung: "Zeichne mit den Werten aus der Tabelle die Angebotskurve und die Nachfragekurve. Markiere dann das Marktgleichgewicht.",
+          material: '<div class="tabelle"><table><thead><tr><th>Preis pro Waffel</th><th>0,50 €</th><th>1,00 €</th><th>1,50 €</th><th>2,00 €</th><th>2,50 €</th></tr></thead><tbody><tr><td>Angebot (Stück)</td><td>20</td><td>60</td><td>100</td><td>130</td><td>150</td></tr><tr><td>Nachfrage (Stück)</td><td>160</td><td>120</td><td>100</td><td>70</td><td>40</td></tr></tbody></table></div>',
+          x: { titel: "Menge (Waffeln)", werte: [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170] },
+          y: { titel: "Preis (€)", format: "euro", werte: [0, 0.5, 1, 1.5, 2, 2.5, 3] },
+          kurven: [
+            { name: "Angebot", farbe: "#2f6e3a", punkte: [[20, 0.5], [60, 1], [100, 1.5], [130, 2], [150, 2.5]] },
+            { name: "Nachfrage", farbe: "#1f4e85", punkte: [[160, 0.5], [120, 1], [100, 1.5], [70, 2], [40, 2.5]] }
+          ],
+          schnitt: [100, 1.5],
+          erklaerung: "Im Schnittpunkt liegt der Gleichgewichtspreis von 1,50 €: 100 Waffeln werden angeboten und 100 nachgefragt." }
       ]
     },
 
@@ -221,6 +232,17 @@ window.LP = {
             ["Eine beliebte Band macht Werbung für eine Sneaker-Marke.", 0], ["Im Sommer will kaum jemand Winterjacken kaufen.", 1],
             ["Strom und Gas für Bäckereien werden viel teurer (Preis für Brötchen).", 0], ["Viele Familien sparen und kaufen weniger Schokolade.", 1]
           ] },
+        { id: "t-dg", typ: "diagramm", titel: "B Anwenden: Der Smoothie-Stand",
+          anleitung: "Die SV verkauft beim Sportfest Smoothies. Zeichne Angebots- und Nachfragekurve und markiere das Gleichgewicht.",
+          material: '<div class="tabelle"><table><thead><tr><th>Preis pro Becher</th><th>1 €</th><th>2 €</th><th>3 €</th><th>4 €</th><th>5 €</th></tr></thead><tbody><tr><td>Angebot (Becher)</td><td>10</td><td>30</td><td>50</td><td>60</td><td>70</td></tr><tr><td>Nachfrage (Becher)</td><td>110</td><td>80</td><td>50</td><td>30</td><td>20</td></tr></tbody></table></div>',
+          x: { titel: "Menge (Becher)", werte: [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120] },
+          y: { titel: "Preis (€)", werte: [0, 1, 2, 3, 4, 5, 6] },
+          kurven: [
+            { name: "Angebot", farbe: "#2f6e3a", punkte: [[10, 1], [30, 2], [50, 3], [60, 4], [70, 5]] },
+            { name: "Nachfrage", farbe: "#1f4e85", punkte: [[110, 1], [80, 2], [50, 3], [30, 4], [20, 5]] }
+          ],
+          schnitt: [50, 3],
+          erklaerung: "Gleichgewichtspreis 3 €, Gleichgewichtsmenge 50 Becher." },
         { id: "t-mod", typ: "zuordnen", titel: "C Beurteilen: Stimmt das Modell?", anleitung: "Spricht die Aussage dafür, dass das Marktmodell die Wirklichkeit gut erklärt, oder zeigt sie eine Grenze des Modells?",
           kategorien: ["Modell erklärt gut", "Grenze des Modells"],
           items: [

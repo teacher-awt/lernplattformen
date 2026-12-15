@@ -295,7 +295,7 @@
     function aufbauen() {
       koerper.innerHTML = ""; erg.innerHTML = ""; erg.className = "";
       pruefen.style.display = ""; neu.style.display = "none";
-      engine = ({ mc: mc, zuordnen: zuordnen, luecke: luecke })[u.typ](u, koerper);
+      engine = ({ mc: mc, zuordnen: zuordnen, luecke: luecke, diagramm: diagramm })[u.typ](u, koerper);
     }
     pruefen.onclick = function () {
       var r = engine.pruefen();
@@ -404,6 +404,116 @@
           if (!ok) f.insertAdjacentHTML("afterend", ' <small style="color:var(--fehler)">(' + sel[i] + ")</small>");
         });
         return { s: s, m: felder.length };
+      }
+    };
+  }
+
+  // Diagramm: Kurven aus einer Tabelle zeichnen und den Schnittpunkt markieren.
+  // u.x/u.y = {titel, werte:[Rasterwerte], format?:"euro"}; u.kurven = [{name, farbe, punkte:[[x,y],...]}];
+  // u.schnitt = [x,y] (optional). Ein Tipp setzt einen Punkt auf den nächsten Rasterpunkt, ein Tipp auf einen Punkt entfernt ihn.
+  function diagramm(u, ziel) {
+    var NS = "http://www.w3.org/2000/svg";
+    var W = 640, H = 420, L = 62, R = 18, T = 22, B = 52;
+    var xs = u.x.werte, ys = u.y.werte;
+    var xmin = xs[0], xmax = xs[xs.length - 1], ymin = ys[0], ymax = ys[ys.length - 1];
+    function px(v) { return L + (v - xmin) / (xmax - xmin) * (W - L - R); }
+    function py(v) { return H - B - (v - ymin) / (ymax - ymin) * (H - T - B); }
+    function fmt(v, a) { return a.format === "euro" ? v.toFixed(2).replace(".", ",") : String(v); }
+    function gleich(a, b) { return Math.abs(a - b) < 1e-9; }
+    var modi = u.kurven.map(function (k, i) { return { id: "k" + i, name: k.name + " zeichnen", farbe: k.farbe || "var(--fach)" }; });
+    if (u.schnitt) modi.push({ id: "s", name: "Gleichgewicht markieren", farbe: "#b3261e" });
+    var modus = modi[0].id, fertig = false;
+    var gesetzt = {}; u.kurven.forEach(function (k, i) { gesetzt["k" + i] = []; }); var schnitt = null;
+
+    var wahl = el("div", { class: "dg-modi" });
+    var knoepfe = modi.map(function (m) {
+      var b = el("button", { type: "button" }, '<span class="dg-farbe" style="background:' + m.farbe + '"></span>' + m.name);
+      b.onclick = function () { if (fertig) return; modus = m.id; knoepfe.forEach(function (x) { x.classList.toggle("gewaehlt", x === b); }); };
+      wahl.appendChild(b); return b;
+    });
+    knoepfe[0].classList.add("gewaehlt");
+    ziel.appendChild(wahl);
+    ziel.appendChild(el("p", { class: "hinweis" }, "Wähle oben, was du zeichnest. Tippe dann auf die Kreuzungen im Raster. Ein zweiter Tipp auf einen Punkt löscht ihn."));
+
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("class", "dg-svg");
+    svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "Diagramm zum Zeichnen");
+    function mk(tag, at, txt) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; return e; }
+    var raster = mk("g", {}), loesung = mk("g", {}), ebene = mk("g", {});
+    xs.forEach(function (v) {
+      raster.appendChild(mk("line", { x1: px(v), y1: py(ymin), x2: px(v), y2: py(ymax), class: "dg-gitter" }));
+      raster.appendChild(mk("text", { x: px(v), y: py(ymin) + 18, "text-anchor": "middle", class: "dg-zahl" }, fmt(v, u.x)));
+    });
+    ys.forEach(function (v) {
+      raster.appendChild(mk("line", { x1: px(xmin), y1: py(v), x2: px(xmax), y2: py(v), class: "dg-gitter" }));
+      raster.appendChild(mk("text", { x: L - 8, y: py(v) + 4, "text-anchor": "end", class: "dg-zahl" }, fmt(v, u.y)));
+    });
+    raster.appendChild(mk("line", { x1: L, y1: py(ymin), x2: px(xmax) + 6, y2: py(ymin), class: "dg-achse" }));
+    raster.appendChild(mk("line", { x1: L, y1: py(ymin), x2: L, y2: T - 6, class: "dg-achse" }));
+    raster.appendChild(mk("text", { x: px(xmax), y: H - 10, "text-anchor": "end", class: "dg-titel" }, u.x.titel));
+    raster.appendChild(mk("text", { x: 6, y: 14, class: "dg-titel" }, u.y.titel));
+    svg.appendChild(raster); svg.appendChild(loesung); svg.appendChild(ebene);
+    var flaeche = mk("rect", { x: 0, y: 0, width: W, height: H, fill: "transparent" });
+    svg.appendChild(flaeche);
+    ziel.appendChild(el("div", { class: "dg-rahmen" })).appendChild(svg);
+
+    function zeichnen() {
+      while (ebene.firstChild) ebene.removeChild(ebene.firstChild);
+      u.kurven.forEach(function (k, i) {
+        var pts = gesetzt["k" + i].slice().sort(function (a, b) { return a[0] - b[0]; }), f = k.farbe || "var(--fach)";
+        if (pts.length > 1) ebene.appendChild(mk("polyline", { points: pts.map(function (p) { return px(p[0]) + "," + py(p[1]); }).join(" "), class: "dg-linie", style: "stroke:" + f }));
+        pts.forEach(function (p) { ebene.appendChild(mk("circle", { cx: px(p[0]), cy: py(p[1]), r: 7, style: "fill:" + f, class: "dg-punkt" })); });
+        if (pts.length) { var z = pts[pts.length - 1], rechts = px(z[0]) > W - 110; ebene.appendChild(mk("text", { x: px(z[0]) + (rechts ? -10 : 9), y: py(z[1]) + (rechts ? 24 : -9), "text-anchor": rechts ? "end" : "start", class: "dg-name", style: "fill:" + f }, k.name)); }
+      });
+      if (schnitt) {
+        ebene.appendChild(mk("line", { x1: L, y1: py(schnitt[1]), x2: px(schnitt[0]), y2: py(schnitt[1]), class: "dg-hilfe" }));
+        ebene.appendChild(mk("line", { x1: px(schnitt[0]), y1: py(schnitt[1]), x2: px(schnitt[0]), y2: py(ymin), class: "dg-hilfe" }));
+        ebene.appendChild(mk("circle", { cx: px(schnitt[0]), cy: py(schnitt[1]), r: 10, class: "dg-schnitt" }));
+      }
+    }
+    flaeche.addEventListener("click", function (ev) {
+      if (fertig) return;
+      var r = svg.getBoundingClientRect(), sx = (ev.clientX - r.left) / r.width * W, sy = (ev.clientY - r.top) / r.height * H;
+      var bx = null, by = null, bd = 1e9, bd2 = 1e9;
+      xs.forEach(function (v) { var d = Math.abs(px(v) - sx); if (d < bd) { bd = d; bx = v; } });
+      ys.forEach(function (v) { var d = Math.abs(py(v) - sy); if (d < bd2) { bd2 = d; by = v; } });
+      if (modus === "s") { schnitt = (schnitt && gleich(schnitt[0], bx) && gleich(schnitt[1], by)) ? null : [bx, by]; }
+      else {
+        var liste = gesetzt[modus], i = -1;
+        liste.forEach(function (p, j) { if (gleich(p[0], bx) && gleich(p[1], by)) i = j; });
+        if (i >= 0) liste.splice(i, 1);
+        else { liste.forEach(function (p, j) { if (gleich(p[0], bx)) i = j; }); if (i >= 0) liste.splice(i, 1); liste.push([bx, by]); }
+      }
+      zeichnen();
+    });
+    var info = el("div", { class: "dg-info" });
+    ziel.appendChild(info);
+
+    return {
+      pruefen: function () {
+        var offen = 0;
+        u.kurven.forEach(function (k, i) { if (gesetzt["k" + i].length < 2) offen++; });
+        if (u.schnitt && !schnitt) offen++;
+        if (offen) return { offen: offen };
+        fertig = true;
+        var s = 0, m = 0, text = [];
+        u.kurven.forEach(function (k, i) {
+          var g = gesetzt["k" + i], treffer = 0;
+          k.punkte.forEach(function (p) { if (g.some(function (q) { return gleich(q[0], p[0]) && gleich(q[1], p[1]); })) treffer++; });
+          var falsch = g.length - treffer, pkt = Math.max(0, treffer - falsch);
+          s += pkt; m += k.punkte.length;
+          text.push(k.name + ": " + treffer + " von " + k.punkte.length + " Punkten richtig" + (falsch ? ", " + falsch + " falsch gesetzt" : ""));
+          var f = k.farbe || "var(--fach)";
+          loesung.appendChild(mk("polyline", { points: k.punkte.map(function (p) { return px(p[0]) + "," + py(p[1]); }).join(" "), class: "dg-loesung", style: "stroke:" + f }));
+        });
+        if (u.schnitt) {
+          m++; var ok = gleich(schnitt[0], u.schnitt[0]) && gleich(schnitt[1], u.schnitt[1]); if (ok) s++;
+          text.push("Gleichgewicht: " + (ok ? "richtig" : "falsch, richtig ist " + fmt(u.schnitt[1], u.y) + (u.y.format === "euro" ? " €" : "") + " bei " + fmt(u.schnitt[0], u.x)));
+          loesung.appendChild(mk("circle", { cx: px(u.schnitt[0]), cy: py(u.schnitt[1]), r: 14, class: "dg-schnitt-loesung" }));
+        }
+        info.innerHTML = "<ul>" + text.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul>" +
+          '<p class="hinweis">Gestrichelt siehst du die richtige Lösung.' + (u.erklaerung ? " " + u.erklaerung : "") + "</p>";
+        return { s: s, m: m };
       }
     };
   }
