@@ -98,7 +98,7 @@ window.LP = {
     {
       id: "b3", infoblatt: "infoblatt/Infoblatt_B3_Maerkte_und_Preise.pdf", kurz: "3 Preisbildung",
       titel: "Baustein 3: Wie der Preis entsteht",
-      untertitel: "Marktspiel · Gleichgewichtspreis · Überhänge · Preise in Bewegung",
+      untertitel: "Marktspiel · Gleichgewichtspreis · Marktmechanismus · Preise in Bewegung",
       lernen: [
         { titel: "Der Gleichgewichtspreis", html:
           "<p>Im Marktspiel haben sich die Preise nach einigen Runden eingependelt. Das Modell erklärt, warum: Im <strong>Schnittpunkt</strong> von Angebots- und Nachfragekurve wird genau so viel angeboten, wie nachgefragt wird.</p>" +
@@ -106,6 +106,14 @@ window.LP = {
           '<div class="tabelle"><table><thead><tr><th>Preis pro Waffel</th><th>0,50 €</th><th>1,00 €</th><th>1,50 €</th><th>2,00 €</th><th>2,50 €</th></tr></thead><tbody>' +
           "<tr><td>Angebot</td><td>20</td><td>60</td><td>100</td><td>130</td><td>150</td></tr><tr><td>Nachfrage</td><td>160</td><td>120</td><td>100</td><td>70</td><td>40</td></tr></tbody></table></div>" +
           '<div class="merk"><div class="t">Merke</div>Beim <mark>Gleichgewichtspreis</mark> wird der Markt geräumt: Alles, was angeboten wird, wird auch gekauft (Waffelmarkt: 1,50 €, 100 Waffeln).<br>Preis zu hoch → <strong>Angebotsüberhang</strong>: Ware bleibt liegen, der Preis sinkt.<br>Preis zu niedrig → <strong>Nachfrageüberhang</strong>: Ware ist knapp, der Preis steigt.</div>' },
+        { titel: "Der Marktmechanismus", html:
+          "<p>Wie findet der Markt den Gleichgewichtspreis, ohne dass ihn jemand festlegt? Anbieter und Nachfrager reagieren auf Überhänge und verändern so den Preis Schritt für Schritt. Dieses Zusammenspiel heißt <strong>Marktmechanismus</strong> (auch Preismechanismus).</p>" +
+          '<div class="tabelle"><table><thead><tr><th></th><th>Preis zu hoch (2,50 €)</th><th>Preis zu niedrig (0,50 €)</th></tr></thead><tbody>' +
+          "<tr><td>1. Lage</td><td>Angebotsüberhang: 150 angeboten, 40 nachgefragt</td><td>Nachfrageüberhang: 160 nachgefragt, 20 angeboten</td></tr>" +
+          "<tr><td>2. Reaktion</td><td>Die AG bleibt auf Waffeln sitzen und <strong>senkt den Preis</strong>.</td><td>Lange Schlange: Die AG <strong>erhöht den Preis</strong>.</td></tr>" +
+          "<tr><td>3. Folge</td><td>Die Nachfrage steigt, die AG bietet weniger an.</td><td>Die Nachfrage sinkt, die AG backt mehr.</td></tr>" +
+          "<tr><td>4. Ergebnis</td><td colspan=\"2\">Das geht so lange weiter, bis Angebot und Nachfrage gleich sind: beim Gleichgewichtspreis von 1,50 €.</td></tr></tbody></table></div>" +
+          '<div class="merk"><div class="t">Merke</div>Beim <mark>Marktmechanismus</mark> gleichen sich Angebot und Nachfrage über den Preis aus. Überhänge verändern den Preis, der Preis verändert Angebot und Nachfrage, bis das Gleichgewicht erreicht ist. Niemand muss den Preis von oben festlegen.</div>' },
         { titel: "Preise in Bewegung", html:
           "<p>Ändert sich etwas anderes als der Preis, zum Beispiel die Ernte, die Kosten oder das Wetter, verschiebt sich die <strong>ganze Kurve</strong>. Dann entsteht ein neuer Gleichgewichtspreis.</p>" +
           '<p><img src="bilder/verschiebung.svg" alt="Diagramm: Angebotskurve verschiebt sich nach links, der Gleichgewichtspreis steigt" style="width:100%;max-width:520px;display:block;margin:0 auto"></p>' +
@@ -145,7 +153,9 @@ window.LP = {
             { name: "Nachfrage", farbe: "#1f4e85", punkte: [[160, 0.5], [120, 1], [100, 1.5], [70, 2], [40, 2.5]] }
           ],
           schnitt: [100, 1.5],
-          erklaerung: "Im Schnittpunkt liegt der Gleichgewichtspreis von 1,50 €: 100 Waffeln werden angeboten und 100 nachgefragt." }
+          erklaerung: "Im Schnittpunkt liegt der Gleichgewichtspreis von 1,50 €: 100 Waffeln werden angeboten und 100 nachgefragt." },
+        { id: "b3-mm", typ: "luecke", titel: "3.5 Lückentext: Der Marktmechanismus", anleitung: "Wähle in jeder Lücke das passende Wort.",
+          text: "Die Waffel-AG verlangt 2,50 €. Es entsteht ein [[Angebotsüberhang|Nachfrageüberhang|Gleichgewicht]].\nDie AG bleibt auf Waffeln sitzen und [[senkt|erhöht|hält]] den Preis.\nBeim niedrigeren Preis [[steigt|sinkt|bleibt]] die nachgefragte Menge.\nGleichzeitig bietet die AG [[weniger|mehr|gleich viele]] Waffeln an.\nBei 0,50 € ist es umgekehrt: Es entsteht ein [[Nachfrageüberhang|Angebotsüberhang|Gleichgewicht]] und der Preis [[steigt|sinkt|bleibt]].\nAm Ende pendelt sich der Preis beim [[Gleichgewichtspreis|Höchstpreis|Mindestpreis]] ein.\nDieses Zusammenspiel heißt [[Marktmechanismus|Marktform|Wirtschaftskreislauf]]." }
       ]
     },
 
@@ -223,7 +233,8 @@ window.LP = {
             { f: "Was liegt im Schnittpunkt von Angebots- und Nachfragekurve?", a: ["Der Gleichgewichtspreis", "Der Höchstpreis", "Der Angebotsüberhang", "Der Mindestlohn"], k: 0 },
             { f: "Welche Marktform hat viele Anbieter?", a: ["Polypol", "Oligopol", "Monopol"], k: 0 },
             { f: "Welche Aufgabe von Märkten bedeutet, dass Anbieter und Nachfrager sich finden?", a: ["Zusammenführen", "Auslese", "Versorgung", "Lenkung"], k: 0 },
-            { f: "Was nennt man die Situation „Preis zu hoch, Ware bleibt liegen“?", a: ["Angebotsüberhang", "Nachfrageüberhang", "Gleichgewicht", "Monopol"], k: 0 }
+            { f: "Was nennt man die Situation „Preis zu hoch, Ware bleibt liegen“?", a: ["Angebotsüberhang", "Nachfrageüberhang", "Gleichgewicht", "Monopol"], k: 0 },
+            { f: "Es gibt einen Angebotsüberhang. Was passiert nach dem Marktmechanismus?", a: ["Der Preis sinkt, bis Angebot und Nachfrage gleich sind", "Der Preis steigt, bis alle Waren weg sind", "Der Staat legt einen neuen Preis fest", "Nichts, der Preis bleibt gleich"], k: 0 }
           ] },
         { id: "t-anw", typ: "zuordnen", titel: "B Anwenden: Was passiert mit dem Preis?", anleitung: "Entscheide für jeden Fall.",
           kategorien: ["Preis steigt", "Preis sinkt"],
@@ -275,6 +286,7 @@ window.LP = {
     ["Gleichgewichtspreis", "Preis im Schnittpunkt von Angebots- und Nachfragekurve. Angebotene und nachgefragte Menge sind gleich."],
     ["Angebotsüberhang", "Der Preis ist zu hoch, es wird mehr angeboten als nachgefragt. Der Preis sinkt."],
     ["Nachfrageüberhang", "Der Preis ist zu niedrig, es wird mehr nachgefragt als angeboten. Der Preis steigt."],
+    ["Marktmechanismus", "Ausgleich von Angebot und Nachfrage über den Preis: Überhänge lassen den Preis steigen oder sinken, bis das Gleichgewicht erreicht ist (auch Preismechanismus)."],
     ["Signalfunktion", "Der Preis zeigt an, wie knapp ein Gut ist."],
     ["Lenkungsfunktion", "Preise lenken Arbeit, Kapital und Rohstoffe dorthin, wo sich die Herstellung lohnt."],
     ["Ausgleichsfunktion", "Der Gleichgewichtspreis gleicht Angebot und Nachfrage aus, der Markt wird geräumt."],
