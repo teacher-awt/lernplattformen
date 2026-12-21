@@ -292,8 +292,15 @@ window.LP = {
     {
       id: "b6", infoblatt: "infoblatt/Infoblatt_B6_Online_einkaufen.pdf", kurz: "6 Online einkaufen",
       titel: "Baustein 6: Online einkaufen",
-      untertitel: "Bezahlen im Netz · Buy now, pay later · Widerrufsrecht · Fake-Shops · Datenspuren",
+      untertitel: "Vorteile und Risiken · Bezahlen im Netz · Buy now, pay later · Widerrufsrecht · Fake-Shops · Datenspuren",
       lernen: [
+        { titel: "Online oder im Laden? Vorteile und Risiken", html:
+          "<p>Fast jeder kauft heute auch online ein. Der <mark>E-Commerce</mark> (elektronischer Handel) hat Vorteile, aber auch Risiken, und zwar nicht nur für dich als Käufer.</p>" +
+          '<div class="tabelle"><table><thead><tr><th></th><th>Vorteile</th><th>Risiken</th></tr></thead><tbody>' +
+          "<tr><td><strong>für Käufer</strong></td><td>rund um die Uhr einkaufen · große Auswahl · Preise schnell vergleichen · Lieferung nach Hause · 14 Tage Widerrufsrecht</td><td>Ware nicht anfassen oder anprobieren · Betrug durch Fake-Shops · Datenspuren · Spontankäufe durch Ein-Klick-Kauf und „später bezahlen“ · Versandkosten, Wartezeit</td></tr>" +
+          "<tr><td><strong>für Händler, Beschäftigte, Stadt und Umwelt</strong></td><td>kleine Händler können überall verkaufen · neue Arbeitsplätze in Lagern und bei Paketdiensten</td><td>Geschäfte in Innenstädten schließen · Zeitdruck für Paketboten und Lagerarbeiter · Rücksendungen, Verpackung und Lieferverkehr belasten die Umwelt</td></tr>" +
+          "</tbody></table></div>" +
+          '<div class="merk"><div class="t">Abwägen</div>Ob online oder im Laden besser ist, hängt vom Produkt ab: Bei Schuhen hilft Anprobieren, bei Technik der Preisvergleich. Wer bewusst einkauft, wägt Preis, Sicherheit, Beratung und Folgen für Umwelt und Stadt ab.</div>' },
         { titel: "Bezahlen im Netz: Wer trägt das Risiko?", html:
           '<div class="tabelle"><table><thead><tr><th>Zahlungsart</th><th>So läuft es</th><th>Risiko</th></tr></thead><tbody>' +
           "<tr><td><strong>Vorkasse</strong></td><td>erst zahlen, dann Ware</td><td>für den <strong>Käufer</strong></td></tr>" +
@@ -344,6 +351,14 @@ window.LP = {
             { f: "Was musst du beim Widerruf über den Widerrufsbutton angeben?", a: ["Welchen Vertrag du widerrufst, z. B. die Bestellnummer", "Einen ausführlichen Grund", "Deine Kontonummer und dein Passwort", "Ein Foto der Ware"], k: 0 },
             { f: "Welches Recht gibt dir die DSGVO?", a: ["Auskunft über deine gespeicherten Daten und ihre Löschung", "Einen Rabatt bei jedem Einkauf", "Kostenlosen Versand", "Das Recht auf Garantie"], k: 0 },
             { f: "Was schützt am besten deine Daten im Cookie-Banner?", a: ["„Nur notwendige“ auswählen", "„Alle akzeptieren“ klicken", "Den Banner ignorieren", "Den Browser neu starten"], k: 0 }
+          ] },
+        { id: "b6-vr", typ: "zuordnen", titel: "6.4 Vorteil oder Risiko?", anleitung: "Ist die Aussage ein Vorteil oder ein Risiko des Online-Handels, und für wen?",
+          kategorien: ["Vorteil für Käufer", "Risiko für Käufer", "Vorteil für Händler/Gesellschaft", "Risiko für Gesellschaft/Umwelt"],
+          items: [
+            ["Du kannst nachts um 23 Uhr noch Schulsachen bestellen.", 0], ["In drei Klicks findest du das günstigste Angebot.", 0],
+            ["Die Jeans sieht auf dem Foto anders aus als in echt.", 1], ["Mit „später bezahlen“ bestellt man schnell mehr, als man sich leisten kann.", 1],
+            ["Eine kleine Gronauer Rösterei verschickt ihren Kaffee in ganz Deutschland.", 2], ["In Logistikzentren entstehen neue Arbeitsplätze.", 2],
+            ["Jede Rücksendung bedeutet zusätzliche Transporte und Verpackungsmüll.", 3], ["In der Fußgängerzone stehen immer mehr Läden leer.", 3]
           ] }
       ]
     },
