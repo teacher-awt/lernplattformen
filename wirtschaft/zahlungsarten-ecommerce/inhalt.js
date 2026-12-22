@@ -302,17 +302,20 @@ window.LP = {
           "</tbody></table></div>" +
           '<div class="merk"><div class="t">Abwägen</div>Ob online oder im Laden besser ist, hängt vom Produkt ab: Bei Schuhen hilft Anprobieren, bei Technik der Preisvergleich. Wer bewusst einkauft, wägt Preis, Sicherheit, Beratung und Folgen für Umwelt und Stadt ab.</div>' },
         { titel: "Bezahlen im Netz: Wer trägt das Risiko?", html:
-          '<div class="tabelle"><table><thead><tr><th>Zahlungsart</th><th>So läuft es</th><th>Risiko</th></tr></thead><tbody>' +
-          "<tr><td><strong>Vorkasse</strong></td><td>erst zahlen, dann Ware</td><td>für den <strong>Käufer</strong></td></tr>" +
-          "<tr><td><strong>Rechnung</strong></td><td>erst Ware, dann zahlen</td><td>für den <strong>Verkäufer</strong></td></tr>" +
-          "<tr><td><strong>Bezahldienst</strong> (PayPal, Wero)</td><td>Bezahlen über App oder Bankkonto, Shop bekommt keine Kontodaten</td><td>gering</td></tr>" +
-          "<tr><td><strong>Kreditkarte</strong></td><td>Kartendaten eingeben und in der App bestätigen</td><td>gering, Daten schützen</td></tr>" +
-          "<tr><td><strong>Buy now, pay later</strong></td><td>ein Anbieter zahlt, du zahlst später oder in Raten</td><td>für den <strong>Käufer</strong>: Schuldenfalle</td></tr>" +
+          '<p>Beim Online-Kauf hast du als Käufer <strong>zwei verschiedene Risiken</strong>: <strong>Geld verlieren</strong>, wenn der Shop nicht liefert, und <strong>Schulden machen</strong>, wenn du später mehr zahlen musst, als du hast.</p>' +
+          '<div class="tabelle"><table><thead><tr><th>Zahlungsart</th><th>So läuft es</th><th>Risiko 1: Geld verlieren</th><th>Risiko 2: Schulden machen</th></tr></thead><tbody>' +
+          "<tr><td><strong>Vorkasse (Überweisung)</strong></td><td>erst zahlen, dann Ware</td><td>hoch</td><td>keins</td></tr>" +
+          "<tr><td><strong>Kauf auf Rechnung</strong></td><td>erst Ware, dann zahlen</td><td>gering</td><td>gering (Mahngebühren, wenn man es vergisst)</td></tr>" +
+          "<tr><td><strong>PayPal</strong></td><td>PayPal zahlt, Geld kommt vom Konto</td><td>gering (Käuferschutz)</td><td>keins</td></tr>" +
+          "<tr><td><strong>Kreditkarte</strong></td><td>Bank zahlt, Abbuchung am Monatsende</td><td>gering (Zahlung kann zurückgeholt werden)</td><td>mittel (Ausgaben sieht man erst später)</td></tr>" +
+          "<tr><td><strong>Wero</strong></td><td>Geld geht sofort vom Konto zum Shop</td><td>mittel (Käuferschutz noch im Aufbau)</td><td>keins</td></tr>" +
+          "<tr><td><strong>Buy now, pay later</strong></td><td>ein Anbieter zahlt, du später oder in Raten</td><td>gering</td><td>hoch (ist ein Kredit)</td></tr>" +
           "</tbody></table></div>" +
+          '<p>Für den <strong>Shop</strong> ist es umgekehrt: Beim Kauf auf Rechnung riskiert er, dass der Kunde nicht zahlt.</p>' +
           '<div class="merk"><div class="t">„Später bezahlen“ ist ein Kredit</div>Seit dem <strong>20. November 2026</strong> gilt für viele Buy-now-pay-later-Angebote und Kleinkredite das Verbraucherkreditrecht: Der Anbieter muss vorher prüfen, ob du dir die Rückzahlung leisten kannst (Einnahmen und Ausgaben). Werbung darf das Risiko nicht verharmlosen.</div>' },
         { titel: "Widerrufen", html:
           "<p>Kaufst du online, per Telefon oder per Katalog bei einem <strong>Unternehmer</strong>, kannst du den Vertrag <strong>14 Tage lang ohne Grund widerrufen</strong>. Die Frist beginnt, wenn die Ware ankommt. Seit dem <strong>19. Juni 2026</strong> muss jeder Shop dafür eine gut sichtbare <mark>Widerrufsfunktion</mark> (Button oder Link) haben.</p>" +
-          "<p><strong>Kein Widerrufsrecht</strong> gibt es z. B. bei Käufen von Privatleuten, bei extra für dich angefertigter Ware, bei geöffneten versiegelten Hygieneartikeln und bei digitalen Inhalten (Download, In-Game-Käufe), wenn du dem sofortigen Start zugestimmt hast.</p>" +
+          "<p><strong>Kein Widerrufsrecht</strong> gibt es z. B. bei Käufen von Privatleuten (z. B. auf einem Online-Flohmarkt oder in einer Kleinanzeigen-App), bei extra für dich angefertigter Ware, bei geöffneten versiegelten Hygieneartikeln und bei digitalen Inhalten (Download, In-Game-Käufe), wenn du dem sofortigen Start zugestimmt hast.</p>" +
           '<div class="merk"><div class="t">Widerruf oder Gewährleistung?</div><strong>Widerruf:</strong> Die Ware ist in Ordnung, du willst sie nur nicht mehr (14 Tage).<br><strong>Gewährleistung:</strong> Die Ware hat einen Mangel (2 Jahre).</div>' },
         { titel: "Fake-Shops erkennen", html:
           "<p>Fake-Shops sehen echt aus, kassieren aber per Vorkasse und liefern nie. Warnzeichen:</p>" +
@@ -345,7 +348,7 @@ window.LP = {
             ["Im Internet finden sich viele Warnungen vor dem Shop.", 0], ["Die Adresse lautet www.adidas-sale-outlet24.top.", 0]
           ] },
         { id: "b6-mc", typ: "mc", titel: "6.3 Quiz: Sicher online einkaufen", fragen: [
-            { f: "Bei welcher Zahlungsart trägt der Käufer das größte Risiko?", a: ["Vorkasse", "Kauf auf Rechnung", "Lastschrift", "Bezahldienst mit Käuferschutz"], k: 0 },
+            { f: "Bei welcher Zahlungsart riskiert der Käufer am ehesten, Geld zu verlieren?", a: ["Vorkasse", "Kauf auf Rechnung", "Lastschrift", "Bezahldienst mit Käuferschutz"], k: 0 },
             { f: "Warum ist „Buy now, pay later“ gefährlich?", a: ["Es ist ein Kredit: Man gibt Geld aus, das man noch nicht hat", "Die Ware wird nie geliefert", "Es ist verboten", "Man muss immer sofort bezahlen"], k: 0 },
             { f: "Wie lange kann man einen Online-Kauf bei einem Unternehmer ohne Grund widerrufen?", a: ["14 Tage", "2 Jahre", "3 Tage", "gar nicht"], k: 0 },
             { f: "Was musst du beim Widerruf über den Widerrufsbutton angeben?", a: ["Welchen Vertrag du widerrufst, z. B. die Bestellnummer", "Einen ausführlichen Grund", "Deine Kontonummer und dein Passwort", "Ein Foto der Ware"], k: 0 },
@@ -399,7 +402,7 @@ window.LP = {
             ["Ben (16) bezahlt ein Kinoticket für 11 € von seinem Taschengeld.", 0],
             ["Der online gekaufte Föhn wird nach 3 Monaten nicht mehr warm.", 1]
           ] },
-        { id: "t-zahl", typ: "zuordnen", titel: "B Anwenden: Risiko beim Online-Kauf", anleitung: "Wer trägt bei dieser Zahlungsart das größere Risiko?",
+        { id: "t-zahl", typ: "zuordnen", titel: "B Anwenden: Risiko beim Online-Kauf", anleitung: "Wer riskiert bei dieser Zahlungsart eher, Geld zu verlieren: Käufer oder Verkäufer?",
           kategorien: ["Käufer", "Verkäufer"],
           items: [["Vorkasse per Überweisung", 0], ["Kauf auf Rechnung", 1], ["Überweisung an ein Privatkonto im Ausland", 0]] }
       ],
